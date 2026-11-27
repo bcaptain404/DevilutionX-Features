@@ -518,6 +518,17 @@ void ClosePanels()
 void PressKey(SDL_Keycode vkey, uint16_t modState)
 {
 	Options &options = GetOptions();
+
+	// testing feature/code: weapon quick-swap is deliberately hard-coded / no remap yet
+	if (vkey == SDLK_w && MyPlayer != nullptr && !MyPlayerIsDead
+	    && !ChatFlag && !gmenu_is_active() && !IsPlayerInStore()
+	    && !DropGoldFlag && !IsWithdrawGoldOpen && sgnTimeoutCurs == CURSOR_NONE
+	    && PauseMode != 2 && !DoomFlag && !HelpFlag && !ChatLogFlag
+	    && !qtextflag && !QuestLogIsOpen && !SpellbookFlag) {
+		SwapLastShiftClickedItem();
+		return;
+	}
+
 	remap_keyboard_key(&vkey);
 
 	if (vkey == SDLK_UNKNOWN)

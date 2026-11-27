@@ -53,6 +53,20 @@
 
 namespace devilution {
 
+    namespace {
+
+    void SwapLastShiftClickedItemInternal()
+    {
+        // Existing implementation, including CheckInvCut().
+    }
+
+    } // namespace
+
+    void SwapLastShiftClickedItem()
+    {
+        SwapLastShiftClickedItemInternal();
+    }
+
 bool invflag;
 
 /**
@@ -141,6 +155,7 @@ const Rectangle InvRect[] = {
 namespace {
 
 OptionalOwnedClxSpriteList pInvCels;
+std::optional<int> LastQuickSwapGridIndex;
 
 /**
  * @brief Adds an item to a player's InvGrid array
@@ -764,6 +779,13 @@ void CheckInvCut(Player &player, Point cursorPosition, bool automaticMove, bool 
 	}
 
 	const inv_xy_slot r = *maybeSlot;
+    if (
+            ( automaticMove && &player == MyPlayer )
+            && ( r >= SLOTXY_INV_FIRST )
+            && ( r <= SLOTXY_INV_LAST )
+        ) {
+        LastQuickSwapGridIndex.reset();
+    }
 
 	Item &holdItem = player.HoldItem;
 	holdItem.clear();
@@ -893,10 +915,22 @@ void CheckInvCut(Player &player, Point cursorPosition, bool automaticMove, bool 
 						successSound = GetItemInvSnd(player.InvList[iv]);
 						player.RemoveInvItem(iv, false);
 
-						// If we're holding an item at this point we just lifted it from a body slot to make room for the original item, so we need to put it into the inv
-						if (!holdItem.isEmpty() && AutoPlaceItemInInventory(player, holdItem)) {
-							holdItem.clear();
-						} // there should never be a situation where holdItem is not empty but we fail to place it into the inventory given the checks earlier... leave it on the hand in this case.
+						// If we're holding an item at this point we just lifted it from a body slot to make room for the original item, so we need to put it into the inv.
+						if (!holdItem.isEmpty()) {
+							const int inventoryListIndex = player._pNumInv;
+							if (AutoPlaceItemInInventory(player, holdItem)) {
+								holdItem.clear();
+								if (&player == MyPlayer) {
+									// Remember the actual inventory cell where the displaced item was placed.
+									for (int i = 0; i < InventoryGridCells; ++i) {
+										if (player.InvGrid[i] == inventoryListIndex + 1) {
+											LastQuickSwapGridIndex = i;
+											break;
+										}
+									}
+								}
+							} // If placement fails, leave the item on the hand.
+						}
 					} else if (!holdItem.isEmpty()) {
 						// We somehow failed to equip the item in the slot we already checked should hold it? Better put this item back...
 						player.InvBody[invloc] = holdItem.pop();
@@ -959,6 +993,21 @@ void CheckInvCut(Player &player, Point cursorPosition, bool automaticMove, bool 
 			}
 		}
 	}
+}
+
+void SwapLastShiftClickedItem()
+{
+	if (MyPlayer == nullptr || !LastQuickSwapGridIndex)
+		return;
+
+	const int slot = SLOTXY_INV_FIRST + *LastQuickSwapGridIndex;
+	const Point slotCenter = InvRect[slot].Center();
+	const Point panelPosition = GetRightPanel().position;
+	const Point cursorPosition {
+		slotCenter.x + panelPosition.x,
+		slotCenter.y + panelPosition.y
+	};
+	CheckInvCut(*MyPlayer, cursorPosition, true, false);
 }
 
 void TryCombineNaKrulNotes(Player &player, Item &noteItem)

@@ -193,6 +193,7 @@ void CheckInvSwap(Player &player, const Item &item, int invGridIndex);
 void CheckInvRemove(Player &player, int invGridIndex);
 void TransferItemToStash(Player &player, int location);
 void CheckInvItem(bool isShiftHeld = false, bool isCtrlHeld = false);
+void SwapLastShiftClickedItem();
 
 /**
  * Check for interactions with belt
