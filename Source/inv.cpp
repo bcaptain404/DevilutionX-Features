@@ -53,20 +53,7 @@
 
 namespace devilution {
 
-    namespace {
-
-    void SwapLastShiftClickedItemInternal()
-    {
-        // Existing implementation, including CheckInvCut().
-    }
-
-    } // namespace
-
-    void SwapLastShiftClickedItem()
-    {
-        SwapLastShiftClickedItemInternal();
-    }
-
+std::optional<int> LastQuickSwapGridIndex;
 bool invflag;
 
 /**
@@ -155,7 +142,6 @@ const Rectangle InvRect[] = {
 namespace {
 
 OptionalOwnedClxSpriteList pInvCels;
-std::optional<int> LastQuickSwapGridIndex;
 
 /**
  * @brief Adds an item to a player's InvGrid array
@@ -995,20 +981,6 @@ void CheckInvCut(Player &player, Point cursorPosition, bool automaticMove, bool 
 	}
 }
 
-void SwapLastShiftClickedItem()
-{
-	if (MyPlayer == nullptr || !LastQuickSwapGridIndex)
-		return;
-
-	const int slot = SLOTXY_INV_FIRST + *LastQuickSwapGridIndex;
-	const Point slotCenter = InvRect[slot].Center();
-	const Point panelPosition = GetRightPanel().position;
-	const Point cursorPosition {
-		slotCenter.x + panelPosition.x,
-		slotCenter.y + panelPosition.y
-	};
-	CheckInvCut(*MyPlayer, cursorPosition, true, false);
-}
 
 void TryCombineNaKrulNotes(Player &player, Item &noteItem)
 {
@@ -1598,19 +1570,6 @@ bool GoldAutoPlace(Player &player, Item &goldStack)
 	player._pGold = CalculateGold(player);
 
 	return goldStack._ivalue == 0;
-}
-
-void CheckInvSwap(Player &player, inv_body_loc bLoc)
-{
-	const Item &item = player.InvBody[bLoc];
-
-	if (bLoc == INVLOC_HAND_LEFT && player.GetItemLocation(item) == ILOC_TWOHAND) {
-		player.InvBody[INVLOC_HAND_RIGHT].clear();
-	} else if (bLoc == INVLOC_HAND_RIGHT && player.GetItemLocation(item) == ILOC_TWOHAND) {
-		player.InvBody[INVLOC_HAND_LEFT].clear();
-	}
-
-	CalcPlrInv(player, true);
 }
 
 void inv_update_rem_item(Player &player, inv_body_loc iv)
@@ -2348,5 +2307,42 @@ Size GetInventorySize(const Item &item)
 
 	return { size.width / InventorySlotSizeInPixels.width, size.height / InventorySlotSizeInPixels.height };
 }
+
+    namespace {
+
+    void SwapLastShiftClickedItemInternal()
+    {
+        if (MyPlayer == nullptr || !LastQuickSwapGridIndex)
+            return;
+
+        const int slot = SLOTXY_INV_FIRST + *LastQuickSwapGridIndex;
+        const Point slotCenter = InvRect[slot].Center();
+        const Point panelPosition = GetRightPanel().position;
+        const Point cursorPosition {
+            slotCenter.x + panelPosition.x,
+            slotCenter.y + panelPosition.y
+        };
+        CheckInvCut(*MyPlayer, cursorPosition, true, false);
+    }
+
+    } // namespace
+
+    void SwapLastShiftClickedItem()
+    {
+        SwapLastShiftClickedItemInternal();
+    }
+
+    void CheckInvSwap(Player &player, inv_body_loc bLoc)
+    {
+        const Item &item = player.InvBody[bLoc];
+
+        if (bLoc == INVLOC_HAND_LEFT && player.GetItemLocation(item) == ILOC_TWOHAND) {
+            player.InvBody[INVLOC_HAND_RIGHT].clear();
+        } else if (bLoc == INVLOC_HAND_RIGHT && player.GetItemLocation(item) == ILOC_TWOHAND) {
+            player.InvBody[INVLOC_HAND_LEFT].clear();
+        }
+
+        CalcPlrInv(player, true);
+    }
 
 } // namespace devilution
