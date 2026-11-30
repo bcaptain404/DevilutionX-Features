@@ -515,19 +515,31 @@ void ClosePanels()
 	QuestLogIsOpen = false;
 }
 
+bool ToggleGameSpeed();
 void PressKey(SDL_Keycode vkey, uint16_t modState)
 {
 	Options &options = GetOptions();
 
-	// testing feature/code: weapon quick-swap is deliberately hard-coded / no remap yet
-	if (vkey == SDLK_w && MyPlayer != nullptr && !MyPlayerIsDead
+    // Begin Bee's modifications
+	if ( MyPlayer != nullptr && !MyPlayerIsDead
 	    && !ChatFlag && !gmenu_is_active() && !IsPlayerInStore()
 	    && !DropGoldFlag && !IsWithdrawGoldOpen && sgnTimeoutCurs == CURSOR_NONE
 	    && PauseMode != 2 && !DoomFlag && !HelpFlag && !ChatLogFlag
-	    && !qtextflag && !QuestLogIsOpen && !SpellbookFlag) {
-		SwapLastShiftClickedItem();
-		return;
+	    && !qtextflag && !QuestLogIsOpen && !SpellbookFlag ) {
+
+	    switch ( vkey ) {
+            case SDLK_GRAVE: // todo: key conflicts with "open lua console"
+                ToggleGameSpeed();
+        		return;
+
+            case SDLK_w: // todo: key bind
+    		    SwapLastShiftClickedItem();
+        		return;
+            default:
+                break;
+        }
 	}
+    // End Bee's modifications
 
 	remap_keyboard_key(&vkey);
 
@@ -1828,6 +1840,25 @@ bool CanAdjustGameSpeed()
 	return !gbIsMultiplayer && !demo::IsRunning() && !demo::IsRecording()
 	    && !InGameMenu() && PauseMode == 0 && !DropGoldFlag && !IsWithdrawGoldOpen
 	    && !IsPlayerDead();
+}
+
+bool ToggleGameSpeed() {
+    if ( !CanAdjustGameSpeed() )
+        return false;
+
+    const auto speed = std::clamp<int>(sgGameInitInfo.nTickRate, MinGameSpeed, MaxGameSpeed);
+    static auto prevSpeed = speed;
+
+    if ( speed < MaxGameSpeed ) {
+        prevSpeed = speed;
+        SetGameSpeed( MaxGameSpeed );
+        return true;
+    } else {
+        SetGameSpeed( prevSpeed );
+        return true;
+    }
+
+    return false;
 }
 
 void SetGameSpeedWithIndicator(int speed)
