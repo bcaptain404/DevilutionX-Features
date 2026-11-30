@@ -1,3 +1,27 @@
+NOTE: This is not the official DevilutionX. I intended to upload only my branch of custom features, as an addon to the official DevilutionX git. However, I have been drinking and haven't used git in quite some time. Forgive me. However, all committed changes to currently work:
+
+- Press tilde (SDLK_GRAVE) to toggle between the current game speed with the maximum game speed (first, you must change gamespeed to your preferred game speed first, each time you launch the game.)
+- Press W (SDLK_w) to repeat a Shift-Clicked inventory item that. This slightly mimicks Diablo 2's loadout thingie, just... only for one item.
+
+Soonly, I'll make those features suck less, and also add others (the below are to-do items):
+- skip intro startup arg.
+- confirm quit dialog.
+- Show names of used/depleted shrines.
+- Cain -> "Identify all".
+- Rogue -> detect explosive barrel.
+- Rogue -> shoot barrels via bow from afar.
+- Sloppy Target -> Ctrl+LClick to shoot at currently hovered enemy, or no shoot if none.
+- Super Sloppy Target -> Ctrl+LClick to shoot at currently hovered enemy, but keep shooting otherwise in direction of cursor.
+- Belt Shift -> menu option to slide belt items to the left when leftmost item is consumed/used.
+- show items on map.
+- show shrines/cauldrons on map.
+- show enemies on map.
+- show portals on map.
+- bugfix: include gold in stash on character screen.
+- drag&drop inventory: mouse-down to pick up inventory item (or ground item), release to place in inventory position under mouse ( or do normal effect if none/not-valid).
+- [maybe] text inventory (show item and desc instead of pictures)
+
+
 <p align="center">
   <img width="560" height="144" alt="image" src="https://github.com/user-attachments/assets/7ac73801-ef7b-4cc1-8442-a191a2a0a1ce" />
 </p>
