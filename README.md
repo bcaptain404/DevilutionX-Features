@@ -1,4 +1,4 @@
-NOTE: This is not the official DevilutionX. I intended to upload only my branch of custom features, as an addon to the official DevilutionX git. However, I have been drinking and haven't used git in quite some time. Forgive me. However, all committed changes to currently work:
+NOTE: This is not the official DevilutionX. I intended to upload only my branch of custom features, as an addon to the official DevilutionX git. However, I have been drinking and haven't used git in quite some time. Forgive me. However, all committed changes do currently work:
 
 - Press tilde (SDLK_GRAVE) to toggle between the current game speed with the maximum game speed (first, you must change gamespeed to your preferred game speed first, each time you launch the game.)
 - Press W (SDLK_w) to repeat a Shift-Clicked inventory item that. This slightly mimicks Diablo 2's loadout thingie, just... only for one item.
