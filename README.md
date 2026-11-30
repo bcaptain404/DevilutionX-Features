@@ -2,7 +2,7 @@ NOTE: This is not the official DevilutionX. I intended to upload only my branch 
 
 # single-player-only changes
 - Press tilde (SDLK_GRAVE) to toggle between the current game speed with the maximum game speed (you must first change gamespeed to your prefererence each time you launch the game). (todo: key conflicts with LUA console -> make it remappable)
-- Press W (SDLK_w) to repeat a Shift-Clicked inventory item that. This slightly mimicks Diablo 2's loadout thingie, just... only for one item.
+- Press W (SDLK_w) to repeat a Shift-Clicked inventory item that. This slightly mimicks Diablo 2's loadout thingie, just... only for one item. (todo: make it remappable; make ir persist across gamesaves)
 
 # multiplayer changes:
 - there are none - at least intentionally.
@@ -25,6 +25,7 @@ Soonly, I'll make those features suck less, and also add others (the below are t
 - show portals on map.
 - bugfix: include gold in stash on character screen.
 - drag&drop inventory: mouse-down to pick up inventory item (or ground item), release to place in inventory position under mouse ( or do normal effect if none/not-valid).
+- make gamespeed persist across gamesaves.
 - [maybe] text inventory (show item and desc instead of pictures)
 
 Also, this source is release under whatever tf the DevilutionX source is released under. Figure it out. idc.
