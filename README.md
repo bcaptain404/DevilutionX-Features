@@ -1,7 +1,7 @@
 NOTE: This is not the official DevilutionX. I intended to upload only my branch of custom features, as an addon to the official DevilutionX git. However, I have been drinking and haven't used git in quite some time. Forgive me. However, all committed changes do currently work:
 
 # single-player-only changes
-- Press tilde (SDLK_GRAVE) to toggle between the current game speed with the maximum game speed first, you must change gamespeed to your preferred game speed first, each time you launch the game.) (todo: key conflicts with LUA console -> make it remappable)
+- Press tilde (SDLK_GRAVE) to toggle between the current game speed with the maximum game speed (first, you must change gamespeed to your preferred game speed first, each time you launch the game.) (todo: key conflicts with LUA console -> make it remappable)
 - Press W (SDLK_w) to repeat a Shift-Clicked inventory item that. This slightly mimicks Diablo 2's loadout thingie, just... only for one item.
 
 # multiplayer changes:
