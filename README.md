@@ -27,6 +27,7 @@ Soonly, I'll make those features suck less, and also add others (the below are t
 - drag&drop inventory: mouse-down to pick up inventory item (or ground item), release to place in inventory position under mouse ( or do normal effect if none/not-valid).
 - [maybe] text inventory (show item and desc instead of pictures)
 
+Also, this source is release under whatever tf the DevilutionX source is released under. Figure it out. idc.
 
 <p align="center">
   <img width="560" height="144" alt="image" src="https://github.com/user-attachments/assets/7ac73801-ef7b-4cc1-8442-a191a2a0a1ce" />
