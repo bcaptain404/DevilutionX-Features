@@ -3,6 +3,8 @@ NOTE: This is not the official DevilutionX. I intended to upload only my branch 
 - Press tilde (SDLK_GRAVE) to toggle between the current game speed with the maximum game speed (first, you must change gamespeed to your preferred game speed first, each time you launch the game.) (todo: key conflicts with LUA console -> make it remappable)
 - Press W (SDLK_w) to repeat a Shift-Clicked inventory item that. This slightly mimicks Diablo 2's loadout thingie, just... only for one item.
 
+This source is current with the official DevilutionX source code at least as of 2026 Nov 30. I'll incorporate the latest git pulls from the official DevilutionX repo as I continue; and hopefully when I suck less, I'll publish a proper thingie where you can just checkout the official source and tack-on my features branch to compile your own shit. In the mean-time, idgaf.
+
 Soonly, I'll make those features suck less, and also add others (the below are to-do items):
 - skip intro startup arg.
 - confirm quit dialog.
